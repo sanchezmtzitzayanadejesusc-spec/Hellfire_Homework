@@ -100,7 +100,7 @@ def organizacion():
 @app.route("/add_organizacion", methods=["POST"])
 def add_organizacion():
     titulo = request.form.get("titulo")
-    descripcion = request.form.get("descripcion")  # Nuevo campo
+    descripcion = request.form.get("descripcion")
     if titulo:
         organizacion_data.append({"titulo": titulo, "descripcion": descripcion})
     return redirect("/organizacion")
@@ -125,7 +125,7 @@ def planificacion():
 def add_plan():
     titulo = request.form.get("titulo")
     fecha = request.form.get("fecha")
-    descripcion = request.form.get("descripcion")  # Nuevo campo
+    descripcion = request.form.get("descripcion")
     if titulo and fecha:
         planes_data.append({"titulo": titulo, "fecha": fecha, "descripcion": descripcion})
     return redirect("/planificacion")
@@ -140,13 +140,18 @@ def delete_plan():
     return redirect("/planificacion")
 
 # -----------------------------
-# Recordatorios (Reminders)
+# Recordatorios
 # -----------------------------
 @app.route("/recordatorios")
 def recordatorios():
     global tones
     tones = os.listdir(TONE_FOLDER)
-    return render_template("reminders.html", reminders=reminders, tones=tones, current_tone=current_tone)
+    return render_template(
+        "reminders.html",
+        reminders=reminders,
+        tones=tones,
+        current_tone=current_tone
+    )
 
 @app.route("/add_reminder", methods=["POST"])
 def add_reminder():
@@ -190,7 +195,13 @@ def calendario_visual():
     año = int(request.args.get("año", hoy.year))
     mes = int(request.args.get("mes", hoy.month))
     matriz = monthcalendar(año, mes)
-    return render_template("calendario_visual.html", calendario=matriz, año=año, mes=mes, eventos=eventos_data)
+    return render_template(
+        "calendario_visual.html",
+        calendario=matriz,
+        año=año,
+        mes=mes,
+        eventos=eventos_data
+    )
 
 @app.route("/add_evento", methods=["POST"])
 def add_evento():
@@ -204,9 +215,11 @@ def add_evento():
 def delete_evento():
     nombre = request.form.get("evento")
     fecha = request.form.get("fecha")
-    if nombre and fecha:
-        global eventos_data
-        eventos_data = [e for e in eventos_data if not (e["evento"] == nombre and e["fecha"] == fecha)]
+    global eventos_data
+    eventos_data = [
+        e for e in eventos_data
+        if not (e["evento"] == nombre and e["fecha"] == fecha)
+    ]
     return redirect("/calendario_visual")
 
 # -----------------------------
@@ -254,10 +267,12 @@ def temporizadores():
     return render_template("reminders.html")
 
 # -----------------------------
-# RUN
+# RUN (Render)
 # -----------------------------
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
+
 
 
 
