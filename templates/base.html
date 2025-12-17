@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic Organizer</title>
+
+    <!-- Vincular CSS (carpeta css SIEMPRE) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- PANEL LATERAL ORIGINAL -->
+    <div class="sidebar">
+        <h2>Mi Panel</h2>
+
+        <a href="{{ url_for('index') }}">Inicio</a>
+        <a href="{{ url_for('calendario') }}">Calendario</a>
+        <a href="{{ url_for('tareas') }}">Tareas</a>
+        <a href="{{ url_for('recordatorios') }}">Recordatorios</a>
+        <a href="{{ url_for('notas') }}">Notas</a>
+        <a href="{{ url_for('planificacion') }}">Planificación</a>
+        <a href="{{ url_for('organizacion') }}">Organización</a>
+        <a href="{{ url_for('perfil') }}">Perfil</a>
+    </div>
+
+    <!-- CONTENIDO DINÁMICO -->
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- APP JS (carpeta js SIEMPRE) -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

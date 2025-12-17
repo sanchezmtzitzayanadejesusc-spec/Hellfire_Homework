@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Recordatorios - Stranger Things</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #0b0b0b;
+            color: #ffffff;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #ff2a2a;
+            text-shadow: 0 0 15px #ff0000;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+            border: 2px solid #ff0000;
+            border-radius: 15px;
+            box-shadow: 0 0 25px #ff0000;
+            background-color: #1a1a1a;
+        }
+
+        /* RELOJ ORIGINAL que te encantó */
+        .clock {
+            font-size: 50px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            letter-spacing: 3px;
+            color: white;
+            padding: 10px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 20px #ff0000;
+            background: linear-gradient(180deg, #111, #000);
+        }
+
+        input, button {
+            padding: 8px;
+            border-radius: 8px;
+            border: none;
+            margin: 5px;
+            font-family: inherit;
+        }
+
+        input {
+            width: 200px;
+            background-color: #2a2a2a;
+            color: white;
+            border: 1px solid #ff3b3b;
+        }
+
+        button {
+            background-color: #ff0000;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 10px #ff0000;
+        }
+
+        button:hover {
+            background-color: #c30000;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            background-color: #111;
+            margin: 10px auto;
+            width: 60%;
+            padding: 12px;
+            font-size: 18px;
+            border: 1px solid #ff0000;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 15px #ff0000;
+        }
+
+        .delete-btn {
+            background-color: transparent;
+            border: none;
+            color: #ff4a4a;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .delete-btn:hover {
+            color: white;
+            text-shadow: 0 0 10px red;
+        }
+
+        /* Notificación */
+        #notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ff0000;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px red;
+            font-size: 18px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <h1>🧨 Stranger Things — Recordatorios</h1>
+
+    <!-- RELOJ ORIGINAL -->
+    <div class="clock" id="clock">00:00:00</div>
+
+    <div class="container">
+        <h2>Crear Recordatorio</h2>
+
+        <form action="/add_reminder" method="POST">
+            <input type="text" name="title" placeholder="Título del recordatorio" required>
+            <input type="time" name="time" required>
+            <button type="submit">Guardar</button>
+        </form>
+
+        <h2>Recordatorios Guardados</h2>
+
+        <ul>
+            {% for r in reminders %}
+            <li>
+                <!-- MOSTRAMOS SOLO EL STRING QUE GUARDA TU app.py -->
+                <span>{{ r }}</span>
+
+                <form action="/delete_reminder" method="POST" style="display:inline;">
+                    <input type="hidden" name="time" value="{{ r }}">
+                    <button class="delete-btn"><i class="fa-solid fa-trash"></i></button>
+                </form>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Notificación flotante -->
+    <div id="notification" class="hidden">⏰ ¡Recordatorio!</div>
+
+    <!-- SONIDO -->
+    <audio id="toneSound" src="/static/tones/{{ current_tone }}"></audio>
+
+    <script>
+        // Reloj animado
+        function updateClock() {
+            const now = new Date();
+            let h = now.getHours().toString().padStart(2, "0");
+            let m = now.getMinutes().toString().padStart(2, "0");
+            let s = now.getSeconds().toString().padStart(2, "0");
+            document.getElementById("clock").textContent = `${h}:${m}:${s}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Notificaciones
+        function checkAlerts() {
+            fetch("/check_reminders")
+                .then(r => r.json())
+                .then(data => {
+                    if (data.alert === true) {
+                        document.getElementById("notification").classList.remove("hidden");
+                        document.getElementById("toneSound").play();
+
+                        setTimeout(() => {
+                            document.getElementById("notification").classList.add("hidden");
+                        }, 5000);
+                    }
+                });
+        }
+        setInterval(checkAlerts, 30000);
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
+

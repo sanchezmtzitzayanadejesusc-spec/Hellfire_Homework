@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Organización{% endblock %}
+
+{% block content %}
+<h1>Organización</h1>
+
+<div class="cuadro-brillante">
+    <h2>Agregar elemento</h2>
+    <form action="/add_organizacion" method="POST">
+        <input type="text" name="titulo" placeholder="Nombre del elemento" required>
+        <textarea name="descripcion" placeholder="Descripción del elemento"></textarea>
+        <button type="submit" class="boton">Agregar</button>
+    </form>
+</div>
+
+<div class="cuadro-brillante">
+    <h2>Lista de elementos</h2>
+    <ul>
+        {% for o in items %}
+            <li>
+                <strong>{{ o.titulo }}</strong>: {{ o.descripcion }}
+                <form action="/delete_organizacion" method="POST" style="display:inline;">
+                    <input type="hidden" name="titulo" value="{{ o.titulo }}">
+                    <button class="boton" style="padding:2px;font-size:10px;">Eliminar</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
+
+
+
+
+

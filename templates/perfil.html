@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Perfil{% endblock %}
+
+{% block content %}
+<h1>Perfil</h1>
+
+<div class="cuadro-brillante">
+    <h2>Editar perfil</h2>
+    <form action="/update_perfil" method="POST">
+        <input type="text" name="nombre" placeholder="Nombre" value="{{ perfil.nombre }}" required>
+        <input type="email" name="correo" placeholder="Correo electrónico" value="{{ perfil.correo }}" required>
+        <textarea name="bio" placeholder="Biografía">{{ perfil.bio }}</textarea>
+        <button type="submit" class="boton">Guardar cambios</button>
+    </form>
+</div>
+
+<div class="cuadro-brillante">
+    <h2>Detalles del perfil</h2>
+    <ul>
+        <li>Nombre: {{ perfil.nombre }}</li>
+        <li>Email: {{ perfil.correo }}</li>
+        <li>Biografía: {{ perfil.bio }}</li>
+    </ul>
+    <form action="/delete_perfil" method="POST" style="margin-top:10px;">
+        <button type="submit" class="boton" style="background-color:red;">Eliminar perfil</button>
+    </form>
+</div>
+{% endblock %}
+
+
+
+
+

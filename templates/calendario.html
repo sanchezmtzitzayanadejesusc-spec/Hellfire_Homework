@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Calendario Visual{% endblock %}
+
+{% block content %}
+<h1>Calendario del mes</h1>
+
+<!-- FORMULARIO PARA AGREGAR EVENTOS -->
+<div class="cuadro-brillante">
+    <h2>Agregar evento al calendario</h2>
+    <form action="/add_evento" method="POST">
+        <input type="text" name="evento" placeholder="Nombre del evento" required>
+        <input type="date" name="fecha" required>
+        <button type="submit" class="boton">Agregar</button>
+    </form>
+</div>
+
+<!-- CALENDARIO ESTILO GOOGLE -->
+<div class="calendar-grid">
+    <div class="calendar-header">Lun</div>
+    <div class="calendar-header">Mar</div>
+    <div class="calendar-header">Mié</div>
+    <div class="calendar-header">Jue</div>
+    <div class="calendar-header">Vie</div>
+    <div class="calendar-header">Sáb</div>
+    <div class="calendar-header">Dom</div>
+
+    {% for semana in calendario %}
+        {% for dia in semana %}
+            <div class="calendar-cell">
+                {% if dia != 0 %}
+                    <strong>{{ dia }}</strong>
+
+                    <ul class="eventos-dia">
+                        {% for e in eventos %}
+                            {% if e.fecha.endswith('-' ~ '%02d'|format(dia)) %}
+                                <li>
+                                    {{ e.evento }}
+                                    <form action="/delete_evento" method="POST" style="display:inline;">
+                                        <input type="hidden" name="evento" value="{{ e.evento }}">
+                                        <button class="boton" style="padding:2px;font-size:10px;">X</button>
+                                    </form>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% endfor %}
+</div>
+
+{% endblock %}
+
+
+

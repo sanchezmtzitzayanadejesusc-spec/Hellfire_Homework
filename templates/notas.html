@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Notas{% endblock %}
+
+{% block content %}
+<h1>Notas</h1>
+
+<div class="cuadro-brillante">
+    <h2>Agregar nota</h2>
+    <form action="/add_nota" method="POST">
+        <input type="text" name="titulo" placeholder="Título de la nota" required>
+        <textarea name="contenido" placeholder="Escribe tu nota aquí" required></textarea>
+        <button type="submit" class="boton">Agregar</button>
+    </form>
+</div>
+
+<div class="cuadro-brillante">
+    <h2>Notas guardadas</h2>
+    <ul>
+        {% for n in notas %}
+            <li>
+                <strong>{{ n.titulo }}</strong>: {{ n.contenido }}
+                <form action="/delete_nota" method="POST" style="display:inline;">
+                    <input type="hidden" name="titulo" value="{{ n.titulo }}">
+                    <button class="boton">Eliminar</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
+
+
+
+
